@@ -4095,3 +4095,103 @@ body[data-theme="dark"] .sm-games-sub-link:hover {
         transform: translateY(0);
     }
 }
+
+
+
+
+/* =====================================
+   SABKAMITRA MOBILE DRAWER FIX
+===================================== */
+
+#mobileMenu.sm-mobile-drawer {
+    width: min(380px, 85vw) !important;
+    max-width: 380px;
+    height: 100vh;
+    background: #ffffff;
+    color: #172033;
+    overflow: hidden;
+    z-index: 1055;
+}
+
+/* Drawer body */
+#mobileMenu .sm-drawer-body {
+    display: block !important;
+    padding: 20px !important;
+    overflow-y: auto;
+}
+
+/* Menu vertical layout */
+#mobileMenu .sm-drawer-links {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: stretch !important;
+    gap: 9px !important;
+    width: 100%;
+    margin-top: 20px;
+}
+
+/* Individual menu item */
+#mobileMenu .sm-drawer-links a.sm-drawer-link {
+    display: flex !important;
+    flex-direction: row !important;
+    align-items: center !important;
+    justify-content: flex-start !important;
+    gap: 13px;
+    width: 100% !important;
+    min-height: 52px;
+    padding: 12px 15px !important;
+    color: #25304a !important;
+    background: #f5f7fb;
+    border: 1px solid #e7ebf2;
+    border-radius: 12px;
+    text-decoration: none !important;
+    font-size: 15px;
+    font-weight: 600;
+}
+
+/* Menu icons */
+#mobileMenu .sm-drawer-link > i:first-child {
+    font-size: 19px;
+    min-width: 22px;
+    color: #625cf6;
+}
+
+/* Right arrow */
+#mobileMenu .sm-drawer-link > i:last-child {
+    margin-left: auto;
+    font-size: 14px;
+}
+
+/* Hover and active */
+#mobileMenu .sm-drawer-link:hover,
+#mobileMenu .sm-drawer-link.active {
+    background: #eeedff;
+    border-color: #625cf6;
+    color: #5145d8 !important;
+}
+
+/* Dark mode */
+body[data-theme="dark"] #mobileMenu.sm-mobile-drawer {
+    background: #151c2e;
+    color: #ffffff;
+}
+
+body[data-theme="dark"] #mobileMenu .sm-drawer-link {
+    background: #202a40;
+    color: #f1f5f9 !important;
+    border-color: #34405a;
+}
+
+body[data-theme="dark"] #mobileMenu .sm-drawer-link:hover,
+body[data-theme="dark"] #mobileMenu .sm-drawer-link.active {
+    background: #30345c;
+    border-color: #8178ff;
+    color: #ffffff !important;
+}
+
+/* Mobile width */
+@media (max-width: 576px) {
+    #mobileMenu.sm-mobile-drawer {
+        width: 85vw !important;
+    }
+}
