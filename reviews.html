@@ -9,6 +9,8 @@
 <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
 <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<script src="theme.js"></script>
 
 <style>
 :root {
@@ -18,6 +20,15 @@
   --muted: #777e96;
   --border: #ececf5;
   --surface: #ffffff;
+  --page: #f7f8ff;
+}
+
+:root[data-theme="dark"] {
+  --ink: #edf1fa;
+  --muted: #a2aec2;
+  --border: #293449;
+  --surface: #171f30;
+  --page: #101522;
 }
 
 * { box-sizing: border-box; }
@@ -26,57 +37,13 @@ body {
   margin: 0;
   font-family: 'Inter', sans-serif;
   color: var(--ink);
-  background: #f7f8ff;
-}
-
-.navbar {
-  background: rgba(255,255,255,.9);
-  backdrop-filter: blur(15px);
-  border-bottom: 1px solid var(--border);
-  padding: 17px 0;
-}
-
-.brand {
-  text-decoration: none;
-  font-size: 25px;
-  font-weight: 900;
-  letter-spacing: -1.2px;
-  color: var(--primary);
-}
-
-.brand-icon {
-  display: inline-grid;
-  place-items: center;
-  width: 35px;
-  height: 35px;
-  border-radius: 11px;
-  color: white;
-  background: linear-gradient(135deg,#8175ff,#5144df);
-  margin-right: 7px;
-}
-
-.home-btn {
-  text-decoration: none;
-  color: #4e526b;
-  border: 1px solid #e5e5ef;
-  padding: 10px 17px;
-  border-radius: 11px;
-  font-size: 14px;
-  font-weight: 600;
-  transition: .25s;
-}
-
-.home-btn:hover {
-  color: var(--primary);
-  border-color: var(--primary);
-  background: #f6f4ff;
+  background: var(--page);
 }
 
 .hero {
   position: relative;
   overflow: hidden;
-  padding: 75px 15px 100px;
-  text-align: center;
+  padding: 50px 24px 88px;
   color: white;
   background: linear-gradient(120deg,#25205f,#5144df 55%,#8175ff);
 }
@@ -94,7 +61,19 @@ body {
 .hero::before { top: -220px; left: -90px; }
 .hero::after { bottom: -260px; right: -80px; }
 
-.hero-content { position: relative; z-index: 1; }
+.hero-content {
+  position: relative;
+  z-index: 1;
+  max-width: 1120px;
+  min-height: 205px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 48px;
+}
+
+.hero-copy { max-width: 650px; }
 
 .hero-tag {
   display: inline-flex;
@@ -110,16 +89,51 @@ body {
 }
 
 .hero h1 {
-  font-size: clamp(34px,5vw,54px);
+  max-width: 600px;
+  font-size: clamp(36px,5vw,56px);
   font-weight: 900;
-  letter-spacing: -2px;
-  margin: 22px 0 13px;
+  line-height: 1.08;
+  letter-spacing: -1.8px;
+  margin: 18px 0 14px;
 }
 
 .hero p {
   color: #dedbff;
-  font-size: 16px;
+  font-size: 17px;
+  line-height: 1.65;
   margin: 0;
+}
+
+.hero-note {
+  flex: 0 0 270px;
+  padding: 24px;
+  border: 1px solid rgba(255,255,255,.24);
+  border-radius: 20px;
+  background: rgba(255,255,255,.12);
+  box-shadow: 0 18px 45px rgba(24,18,87,.2);
+  backdrop-filter: blur(8px);
+}
+
+.hero-note-stars {
+  display: flex;
+  gap: 5px;
+  color: #ffe28a;
+  font-size: 19px;
+  margin-bottom: 12px;
+}
+
+.hero-note strong {
+  display: block;
+  font-size: 16px;
+  line-height: 1.45;
+}
+
+.hero-note span {
+  display: block;
+  margin-top: 7px;
+  color: #e2dfff;
+  font-size: 13px;
+  line-height: 1.5;
 }
 
 .main-area {
@@ -133,7 +147,7 @@ body {
 .stats-card {
   display: grid;
   grid-template-columns: repeat(3,1fr);
-  background: white;
+  background: var(--surface);
   border: 1px solid var(--border);
   border-radius: 19px;
   padding: 22px 10px;
@@ -169,11 +183,85 @@ body {
 }
 
 .panel {
-  background: white;
+  background: var(--surface);
   border: 1px solid var(--border);
   border-radius: 20px;
   padding: 27px;
   box-shadow: 0 8px 30px rgba(38,34,105,.035);
+}
+
+.review-form-panel {
+  padding: 25px;
+  border-top: 3px solid var(--primary);
+}
+
+.review-form-heading {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  margin-bottom: 24px;
+}
+
+.review-form-icon {
+  flex: 0 0 44px;
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  border-radius: 14px;
+  color: var(--primary);
+  background: color-mix(in srgb, var(--primary) 11%, var(--surface));
+  font-size: 19px;
+}
+
+.review-form-heading .panel-heading {
+  margin: 0 0 3px;
+}
+
+.review-form-heading .panel-subtitle {
+  margin: 0;
+  font-size: 12px;
+}
+
+.review-form-panel .field-label {
+  margin-bottom: 7px;
+}
+
+.review-form-panel .form-control {
+  border-color: var(--border);
+  border-radius: 10px;
+  padding: 12px 13px;
+}
+
+.review-form-panel textarea.form-control {
+  min-height: 132px;
+  resize: vertical;
+}
+
+.review-form-panel .rating-picker {
+  gap: 4px;
+  flex-direction: row-reverse;
+  justify-content: flex-end;
+}
+
+.review-form-panel .rating-picker label {
+  font-size: 29px;
+}
+
+.review-form-panel .rating-picker input:focus-visible + label {
+  outline: 2px solid var(--primary);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+.review-form-panel .privacy-note {
+  padding-top: 12px;
+  border-top: 1px solid var(--border);
+  font-size: 12px;
+}
+
+.review-form-panel .submit-btn {
+  padding: 13px 15px;
 }
 
 .panel-heading {
@@ -200,13 +288,15 @@ body {
   border-radius: 11px;
   padding: 13px 14px;
   font-size: 14px;
-  background: #fcfcff;
+  background: color-mix(in srgb, var(--surface) 94%, var(--page));
+  color: var(--ink);
 }
 
 .form-control:focus {
   border-color: var(--primary);
   box-shadow: 0 0 0 4px rgba(101,88,245,.1);
-  background: white;
+  background: var(--surface);
+  color: var(--ink);
 }
 
 .rating-picker {
@@ -215,8 +305,6 @@ body {
   gap: 8px;
 }
 
-.rating-picker input { display: none; }
-
 .rating-picker label {
   cursor: pointer;
   font-size: 32px;
@@ -224,9 +312,10 @@ body {
   transition: .2s;
 }
 
-.rating-picker input:checked ~ label,
+.rating-picker input:checked + label,
+.rating-picker input:checked ~ input + label,
 .rating-picker label:hover,
-.rating-picker label:hover ~ label {
+.rating-picker label:hover ~ input + label {
   color: #ffb52e;
 }
 
@@ -281,7 +370,7 @@ body {
   display: flex;
   gap: 15px;
   padding: 20px;
-  background: white;
+  background: var(--surface);
   border: 1px solid var(--border);
   border-radius: 16px;
   margin-bottom: 13px;
@@ -333,7 +422,7 @@ body {
 
 .review-message {
   font-size: 13px;
-  color: #646b80;
+  color: var(--muted);
   line-height: 1.7;
   margin: 0;
   overflow-wrap: anywhere;
@@ -345,7 +434,7 @@ body {
   border: 1px dashed #deddf0;
   border-radius: 16px;
   color: var(--muted);
-  background: #fff;
+  background: var(--surface);
 }
 
 .empty-state i {
@@ -367,18 +456,42 @@ footer {
   padding: 25px 15px;
   color: #8b90a4;
   font-size: 12px;
-  background: white;
+  background: var(--surface);
+}
+
+:root[data-theme="dark"] .form-control {
+  border-color: var(--border);
+}
+
+:root[data-theme="dark"] .form-control::placeholder {
+  color: #8491a5;
+}
+
+:root[data-theme="dark"] .review-date,
+:root[data-theme="dark"] footer {
+  color: var(--muted);
+}
+
+:root[data-theme="dark"] .latest-label {
+  background: #28264c;
 }
 
 @media(max-width: 850px) {
   .content-grid { grid-template-columns: 1fr; }
+  .hero-content { gap: 28px; }
+  .hero-note { flex-basis: 230px; padding: 20px; }
 }
 
 @media(max-width: 520px) {
-  .hero { padding: 60px 15px 85px; }
-  .hero h1 { letter-spacing: -1px; }
+  .hero { padding: 38px 18px 70px; }
+  .hero-content { min-height: auto; align-items: stretch; flex-direction: column; gap: 24px; }
+  .hero h1 { font-size: clamp(34px,10vw,44px); letter-spacing: -1px; }
+  .hero p { font-size: 15px; }
+  .hero-note { flex-basis: auto; padding: 17px 19px; }
+  .hero-note-stars { margin-bottom: 7px; }
   .main-area { padding-left: 12px; padding-right: 12px; }
   .panel { padding: 21px 17px; }
+  .review-form-panel { padding: 21px 17px; }
   .stats-card { padding: 17px 5px; }
   .stat strong { font-size: 21px; }
   .stat span { font-size: 10px; }
@@ -389,24 +502,106 @@ footer {
 
 <body>
 
-<nav class="navbar">
-  <div class="container d-flex justify-content-between align-items-center">
-    <a href="index.html" class="brand">
-      <span class="brand-icon"><i class="bi bi-grid-fill"></i></span>SabkaMitra
-    </a>
-    <a href="index.html" class="home-btn">
-      <i class="bi bi-house-door me-1"></i> Home
-    </a>
+<nav class="navbar navbar-expand-lg site-navbar sm-standard-navbar sticky-top">
+  <div class="container">
+    <div class="sm-navbar-top">
+      <a class="navbar-brand brand" href="index.html">
+        <span class="brand-mark"><i class="bi bi-grid-1x2-fill"></i></span>
+        <span>Sabka<span class="brand-accent">Mitra</span>
+          <small>TOOLS FOR EVERYONE</small>
+        </span>
+      </a>
+
+      <form class="search-wrap sm-navbar-search" action="index.html#tools" method="get" role="search">
+        <i class="bi bi-search"></i>
+        <input type="search" class="tool-search" name="search"
+          placeholder="What do you want to find?"
+          autocomplete="off" aria-label="Search tools">
+      </form>
+
+      <div class="sm-navbar-actions">
+        <div class="dropdown notification-nav">
+          <button class="notification-bell" type="button"
+            data-bs-toggle="dropdown" aria-expanded="false"
+            aria-label="Notifications">
+            <i class="bi bi-bell"></i>
+            <span class="notification-dot" hidden></span>
+          </button>
+          <div class="dropdown-menu dropdown-menu-end notification-dropdown">
+            <div class="notification-drop-header">
+              <strong>Notifications</strong>
+              <span>Latest updates</span>
+            </div>
+            <div id="notificationList">
+              <div class="notification-drop-item">
+                <i class="bi bi-hourglass-split"></i>
+                <div>
+                  <strong>Loading notifications...</strong>
+                  <p>Please wait while we load updates.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <button id="pageThemeToggle" class="theme-toggle"
+          type="button" aria-label="Toggle theme">
+          <i class="bi bi-moon-stars"></i>
+          <span>Dark mode</span>
+        </button>
+        <button class="navbar-toggler sm-mobile-menu-btn" type="button"
+          data-bs-toggle="collapse" data-bs-target="#mainNav"
+          aria-controls="mainNav" aria-label="Toggle navigation">
+          <i class="bi bi-list"></i>
+        </button>
+      </div>
+    </div>
+
+    <div class="collapse navbar-collapse" id="mainNav">
+      <ul class="navbar-nav sm-bottom-nav">
+        <li class="nav-item">
+          <a class="nav-link" href="index.html#home">Home</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="index.html#tools">Explore Tools</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="index.html#why-us">About</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link active" href="reviews.html">
+            <i class="bi bi-star-fill me-1"></i> Reviews
+          </a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="games.html">
+            <i class="bi bi-controller me-1"></i> Games
+          </a>
+        </li>
+      </ul>
+    </div>
   </div>
 </nav>
 
 <header class="hero">
   <div class="hero-content">
-    <span class="hero-tag">
-      <i class="bi bi-heart-fill"></i> YOUR FEEDBACK MATTERS
-    </span>
-    <h1>Your Voice Makes Us Better.</h1>
-    <p>Share your experience and help us make SabkaMitra more useful.</p>
+    <div class="hero-copy">
+      <span class="hero-tag">
+        <i class="bi bi-chat-heart-fill"></i> YOUR FEEDBACK MATTERS
+      </span>
+      <h1>Help us make SabkaMitra better.</h1>
+      <p>Tell us about your experience. Your feedback helps us build tools that work better for everyone.</p>
+    </div>
+    <aside class="hero-note" aria-label="Your feedback makes a difference">
+      <div class="hero-note-stars" aria-hidden="true">
+        <i class="bi bi-star-fill"></i>
+        <i class="bi bi-star-fill"></i>
+        <i class="bi bi-star-fill"></i>
+        <i class="bi bi-star-fill"></i>
+        <i class="bi bi-star-fill"></i>
+      </div>
+      <strong>Every suggestion makes a difference.</strong>
+      <span>Share what you like and what we can improve.</span>
+    </aside>
   </div>
 </header>
 
@@ -429,45 +624,48 @@ footer {
 
   <div class="content-grid">
 
-    <section class="panel">
-      <div class="mb-4">
-        <h2 class="panel-heading mb-2">Write a Review</h2>
-        <p class="panel-subtitle mb-0">
-          We would love to hear what you think about SabkaMitra.
-        </p>
+    <section class="panel review-form-panel">
+      <div class="review-form-heading">
+        <span class="review-form-icon" aria-hidden="true">
+          <i class="bi bi-chat-square-text"></i>
+        </span>
+        <div>
+          <h2 class="panel-heading">Share your feedback</h2>
+          <p class="panel-subtitle">Help us make things better.</p>
+        </div>
       </div>
 
       <form id="reviewForm">
 
         <div class="mb-3">
-          <label class="field-label" for="reviewName">Your Name</label>
+          <label class="field-label" for="reviewName">Name</label>
           <input class="form-control" id="reviewName"
-            type="text" placeholder="Enter your name"
+            type="text" placeholder="Your name"
             minlength="2" maxlength="40" required>
         </div>
 
         <div class="mb-3">
-          <label class="field-label">Your Rating</label>
-          <div class="rating-picker">
-            <input type="radio" id="star5" name="rating" value="5" required>
-            <label for="star5">★</label>
-            <input type="radio" id="star4" name="rating" value="4">
-            <label for="star4">★</label>
-            <input type="radio" id="star3" name="rating" value="3">
-            <label for="star3">★</label>
-            <input type="radio" id="star2" name="rating" value="2">
-            <label for="star2">★</label>
-            <input type="radio" id="star1" name="rating" value="1">
-            <label for="star1">★</label>
+          <label class="field-label" id="ratingLabel">Rating</label>
+          <div class="rating-picker" role="radiogroup" aria-labelledby="ratingLabel">
+            <input class="visually-hidden" type="radio" id="star1" name="rating" value="1" aria-label="1 star">
+            <label for="star1" aria-hidden="true">★</label>
+            <input class="visually-hidden" type="radio" id="star2" name="rating" value="2" aria-label="2 stars">
+            <label for="star2" aria-hidden="true">★</label>
+            <input class="visually-hidden" type="radio" id="star3" name="rating" value="3" aria-label="3 stars">
+            <label for="star3" aria-hidden="true">★</label>
+            <input class="visually-hidden" type="radio" id="star4" name="rating" value="4" aria-label="4 stars">
+            <label for="star4" aria-hidden="true">★</label>
+            <input class="visually-hidden" type="radio" id="star5" name="rating" value="5" aria-label="5 stars">
+            <label for="star5" aria-hidden="true">★</label>
           </div>
         </div>
 
         <div class="mb-4">
-          <label class="field-label" for="reviewMessage">Your Experience</label>
+          <label class="field-label" for="reviewMessage">Your review</label>
           <textarea class="form-control" id="reviewMessage"
-            rows="5" placeholder="Tell us what you liked or what we can improve..."
+            rows="5" placeholder="What worked well? What could be better?"
             minlength="10" maxlength="500" required></textarea>
-          <div class="text-end mt-1 small text-secondary">
+          <div class="text-end mt-1 small text-secondary" aria-live="polite">
             <span id="charCount">0</span>/500
           </div>
         </div>
@@ -480,7 +678,7 @@ footer {
 
         <p class="privacy-note mt-3 mb-0">
           <i class="bi bi-shield-check me-1"></i>
-          Your review is checked before it appears publicly.
+          Reviewed before publishing.
         </p>
 
       </form>
@@ -511,6 +709,9 @@ footer {
 <footer>
   Made with <span class="text-danger">♥</span> by <strong>SabkaMitra</strong>
 </footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script type="module" src="notifications.js"></script>
 
 <script type="module">
 import { db } from "./js/firebase.js";

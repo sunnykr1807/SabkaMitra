@@ -16,6 +16,19 @@
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
+    <script>
+        (() => {
+            const navigationType = performance.getEntriesByType("navigation")[0]?.type;
+            const hasShownLoader = sessionStorage.getItem("sabkamitra-loader-shown");
+
+            if (hasShownLoader && navigationType !== "reload") {
+                document.documentElement.classList.add("skip-page-loader");
+            }
+
+            sessionStorage.setItem("sabkamitra-loader-shown", "true");
+        })();
+    </script>
+    <script src="theme.js"></script>
 </head>
 
 <body>
@@ -54,53 +67,47 @@
 
     </div>
 
+
+
     <!-- NAVBAR -->
     <nav class="navbar navbar-expand-lg site-navbar sticky-top">
         <div class="container">
 
-            <a class="navbar-brand brand" href="index.html">
-                <span class="brand-mark"><i class="bi bi-grid-1x2-fill"></i></span>
-                <span>Sabka<span class="brand-accent">Mitra</span>
-                    <small>TOOLS FOR EVERYONE</small></span>
-            </a>
-            <!-- LIVE DATE TIME WIDGET -->
-            <div class="datetime-widget">
+            <!-- FIRST ROW -->
+            <div class="sm-navbar-top">
 
-                <div class="datetime-icon">
-                    <i class="bi bi-clock-history"></i>
+                <!-- LOGO -->
+                <a class="navbar-brand brand" href="index.html">
+                    <span class="brand-mark"><i class="bi bi-grid-1x2-fill"></i></span>
+                    <span>Sabka<span class="brand-accent">Mitra</span>
+                        <small>TOOLS FOR EVERYONE</small>
+                    </span>
+                </a>
+
+                <!-- LIVE CLOCK -->
+                <div class="datetime-widget">
+                    <div class="datetime-icon">
+                        <i class="bi bi-clock-history"></i>
+                    </div>
+                    <div class="datetime-details">
+                        <div id="liveTime">00:00:00 AM</div>
+                        <div id="liveDate">Loading date...</div>
+                    </div>
+                    <div class="datetime-day" id="liveDay">MON</div>
                 </div>
 
-                <div class="datetime-details">
-                    <div id="liveTime">00:00:00 AM</div>
-                    <div id="liveDate">Loading date...</div>
+                <!-- SEARCH -->
+                <div class="search-wrap sm-navbar-search">
+                    <i class="bi bi-search"></i>
+                    <input type="search" id="toolSearch" class="tool-search" placeholder="What do you want to find?"
+                        autocomplete="off">
                 </div>
 
-                <div class="datetime-day" id="liveDay">
-                    MON
-                </div>
+                <!-- ACTIONS -->
+                <div class="sm-navbar-actions">
 
-            </div>
-            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav">
-                <span class="navbar-toggler-icon"></span>
-            </button>
-
-            <div class="collapse navbar-collapse" id="mainNav">
-                <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-2">
-                    <li><a class="nav-link active" href="#home">Home</a></li>
-                    <li><a class="nav-link" href="#tools">Explore Tools</a></li>
-                    <li><a class="nav-link" href="#why-us">About</a></li>
-                    <li><a class="nav-link" href="reviews.html">
-                            <i class="bi bi-star-fill me-1"></i> Reviews
-                        </a></li>
-                    <li class="nav-item">
-                        <a class="nav-link" href="games.html">
-                            <i class="bi bi-controller"></i> Games
-                        </a>
-                    </li>
-
-
-                    <li class="nav-item dropdown notification-nav">
-                        <button class="nav-link notification-bell" id="notificationBell" data-bs-toggle="dropdown"
+                    <div class="dropdown notification-nav">
+                        <button class="notification-bell" id="notificationBell" type="button" data-bs-toggle="dropdown"
                             aria-expanded="false" aria-label="Notifications">
                             <i class="bi bi-bell"></i>
                             <span class="notification-dot"></span>
@@ -112,7 +119,6 @@
                                 <span>Latest updates</span>
                             </div>
 
-
                             <div id="notificationList">
                                 <div class="notification-drop-item">
                                     <i class="bi bi-hourglass-split"></i>
@@ -123,29 +129,196 @@
                                 </div>
                             </div>
 
-
-
                             <div class="border-top p-2 text-center">
                                 <button type="button" class="btn btn-sm btn-outline-primary" id="adminOpenBtn">
                                     <i class="bi bi-shield-lock me-1"></i>
                                     Admin Panel
                                 </button>
                             </div>
-
-
                         </div>
+                    </div>
+
+                    <button id="themeToggle" class="theme-toggle" type="button" aria-label="Toggle theme">
+                        <i class="bi bi-moon-stars"></i>
+                        <span>Dark mode</span>
+                    </button>
+
+                    <button class="navbar-toggler sm-mobile-menu-btn" type="button" data-bs-toggle="offcanvas"
+                        data-bs-target="#mobileMenu" aria-controls="mobileMenu" aria-label="Open menu">
+                        <i class="bi bi-list"></i>
+                    </button>
+
+                </div>
+            </div>
+
+            <!-- SECOND ROW -->
+            <div class="collapse navbar-collapse" id="mainNav">
+                <ul class="navbar-nav sm-bottom-nav">
+                    <li class="nav-item">
+                        <a class="nav-link active" href="#home">Home</a>
                     </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#tools">Explore Tools</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#why-us">About</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="reviews.html">
+                            <i class="bi bi-star-fill me-1"></i> Reviews
+                        </a>
+                    </li>
+                    <!-- ACCOUNTING -->
+                    <li class="nav-item">
+                        <a class="nav-link" href="accounting.html">
+                            <i class="bi bi-calculator me-1"></i> Accounting
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <!-- GAMES DROPDOWN -->
+                        <div class="sm-games-dropdown">
 
+                            <button type="button" class="sm-drawer-link sm-games-toggle" id="gamesSubmenuToggle"
+                                aria-expanded="false">
 
-                    <li>
-                        <button id="themeToggle" class="theme-toggle">
-                            <i class="bi bi-moon-stars"></i><span>Dark mode</span>
-                        </button>
+                                <i class="bi bi-controller"></i>
+                                <span>Games</span>
+                                <i class="bi bi-chevron-down sm-games-arrow"></i>
+
+                            </button>
+
+                            <div class="sm-games-submenu" id="gamesSubmenu">
+
+                                <a href="games.html?category=puzzle" class="sm-games-sub-link"
+                                    data-bs-dismiss="offcanvas">
+                                    <i class="bi bi-puzzle"></i>
+                                    <span>Puzzle Games</span>
+                                </a>
+
+                                <a href="games.html?category=brain" class="sm-games-sub-link"
+                                    data-bs-dismiss="offcanvas">
+                                    <i class="bi bi-lightbulb"></i>
+                                    <span>Brain Games</span>
+                                </a>
+
+                                <a href="games.html?category=quiz" class="sm-games-sub-link"
+                                    data-bs-dismiss="offcanvas">
+                                    <i class="bi bi-patch-question"></i>
+                                    <span>Quiz Games</span>
+                                </a>
+
+                                <a href="games.html?category=memory" class="sm-games-sub-link"
+                                    data-bs-dismiss="offcanvas">
+                                    <i class="bi bi-grid-3x3"></i>
+                                    <span>Memory Games</span>
+                                </a>
+
+                                <a href="games.html?category=arcade" class="sm-games-sub-link"
+                                    data-bs-dismiss="offcanvas">
+                                    <i class="bi bi-joystick"></i>
+                                    <span>Arcade Games</span>
+                                </a>
+
+                            </div>
+                        </div>
                     </li>
                 </ul>
             </div>
+
         </div>
     </nav>
+    <!-- END NAVBAR -->
+
+
+    <!-- MOBILE SIDE MENU -->
+    <div class="offcanvas offcanvas-end sm-mobile-drawer" tabindex="-1" id="mobileMenu"
+        aria-labelledby="mobileMenuLabel">
+
+        <!-- DRAWER HEADER -->
+        <div class="sm-drawer-header">
+
+            <a class="navbar-brand brand" href="index.html">
+                <span class="brand-mark">
+                    <i class="bi bi-grid-1x2-fill"></i>
+                </span>
+                <span id="mobileMenuLabel">
+                    Sabka<span class="brand-accent">Mitra</span>
+                    <small>TOOLS FOR EVERYONE</small>
+                </span>
+            </a>
+
+            <div class="sm-drawer-header-actions">
+                <button type="button" class="sm-drawer-theme" id="mobileThemeToggle" aria-label="Change theme">
+                    <i class="bi bi-sun"></i>
+                </button>
+
+                <button type="button" class="sm-drawer-close" data-bs-dismiss="offcanvas" aria-label="Close menu">
+                    <i class="bi bi-x-lg"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- DRAWER BODY -->
+        <div class="offcanvas-body sm-drawer-body">
+
+            <!-- MOBILE SEARCH -->
+            <div class="sm-drawer-search">
+                <i class="bi bi-search"></i>
+                <input type="search" id="mobileToolSearch" placeholder="Search..." autocomplete="off">
+            </div>
+
+            <!-- MENU LINKS -->
+            <div class="sm-drawer-links">
+
+                <a href="#home" class="sm-drawer-link active" data-bs-dismiss="offcanvas">
+                    <i class="bi bi-house-door"></i>
+                    <span>Home</span>
+                    <i class="bi bi-chevron-right"></i>
+                </a>
+
+                <a href="#tools" class="sm-drawer-link" data-bs-dismiss="offcanvas">
+                    <i class="bi bi-grid"></i>
+                    <span>Explore Tools</span>
+                    <i class="bi bi-chevron-right"></i>
+                </a>
+
+                <a href="#why-us" class="sm-drawer-link" data-bs-dismiss="offcanvas">
+                    <i class="bi bi-info-circle"></i>
+                    <span>About</span>
+                    <i class="bi bi-chevron-right"></i>
+                </a>
+
+                <a href="reviews.html" class="sm-drawer-link">
+                    <i class="bi bi-star"></i>
+                    <span>Reviews</span>
+                    <i class="bi bi-chevron-right"></i>
+                </a>
+                <!-- ACCOUNTING -->
+                <a href="accounting.html" class="sm-drawer-link">
+                    <i class="bi bi-calculator"></i>
+                    <span>Accounting</span>
+                    <i class="bi bi-chevron-right"></i>
+                </a>
+
+                <a href="games.html" class="sm-drawer-link">
+                    <i class="bi bi-controller"></i>
+                    <span>Games</span>
+                    <i class="bi bi-chevron-right"></i>
+                </a>
+
+
+
+                <a href="#notifications" class="sm-drawer-link" data-bs-dismiss="offcanvas">
+                    <i class="bi bi-bell"></i>
+                    <span>Notifications</span>
+                    <i class="bi bi-chevron-right"></i>
+                </a>
+
+            </div>
+        </div>
+    </div>
+    <!-- END MOBILE SIDE MENU -->
+
 
     <!-- HERO -->
     <section class="hero-section" id="home">
@@ -157,54 +330,35 @@
 
                 <div class="eyebrow">
                     <span class="eyebrow-dot"></span>
-                    SIMPLE. FAST. FREE.
+                    EVERYDAY TOOLS
                 </div>
 
-                <h1>Everything you need.<br>
-                    <span>All in one place.</span>
+                <h1>Everyday tasks,<br>
+                    <span>made simple.</span>
                 </h1>
 
                 <p class="hero-description">
-                    Useful online tools to make your everyday work easier.
-                    Edit images, manage PDFs and create documents — without the hassle.
+                    Resize images, manage PDFs, and create documents — all in one place.
                 </p>
 
                 <div class="hero-actions">
                     <a href="#tools" class="btn btn-primary btn-lg">
-                        <i class="bi bi-grid me-2"></i>Explore all tools
+                        <i class="bi bi-grid me-2"></i>Explore tools
                     </a>
-                    <a href="#why-us" class="btn btn-quiet btn-lg">
-                        Discover SabkaMitra <i class="bi bi-arrow-up-right"></i>
-                    </a>
-                    <a href="reviews.html" class="btn btn-quiet btn-lg">
-                        <i class="bi bi-star-fill me-2"></i> Give a Review
-                    </a>
-                </div>
-
-                <div class="hero-trust">
-                    <span><i class="bi bi-check-circle-fill"></i> Free to use</span>
-                    <span><i class="bi bi-shield-check"></i> Privacy-minded</span>
-                    <span><i class="bi bi-phone"></i> Mobile friendly</span>
                 </div>
 
             </div>
-
-            <!-- hero design  -->
-
-
 
             <div class="sm-visual">
 
                 <div class="sm-orbit sm-orbit-one"></div>
                 <div class="sm-orbit sm-orbit-two"></div>
-                <div class="sm-orbit sm-orbit-three"></div>
 
                 <div class="sm-glow"></div>
 
                 <div class="sm-center">
                     <i class="bi bi-stars"></i>
                     <h3>SabkaMitra</h3>
-                    <span>Everything in one place</span>
                 </div>
 
                 <div class="sm-float sm-float-one">
@@ -225,14 +379,6 @@
                 <div class="sm-float sm-float-four">
                     <i class="bi bi-file-earmark-text"></i>
                     <span>Documents</span>
-                </div>
-
-                <div class="sm-badge sm-badge-one">
-                    <i class="bi bi-lightning-charge-fill"></i> Fast & Easy
-                </div>
-
-                <div class="sm-badge sm-badge-two">
-                    <i class="bi bi-shield-check"></i> Privacy First
                 </div>
 
             </div>
@@ -256,12 +402,7 @@
             </div>
 
             <div class="tool-controls">
-                <div class="search-wrap">
-                    <i class="bi bi-search"></i>
-                    <input type="search" id="toolSearch" class="tool-search" placeholder="Search a tool..."
-                        autocomplete="off">
-                    <kbd>⌘ K</kbd>
-                </div>
+
 
                 <div class="filter-list">
                     <button class="filter-btn active" data-filter="all">All tools</button>
@@ -822,13 +963,18 @@
         const themeButton = document.getElementById("themeToggle");
         const themeIcon = themeButton.querySelector("i");
         const themeText = themeButton.querySelector("span");
+        const mobileThemeIcon = document.querySelector("#mobileThemeToggle i");
 
         function setTheme(theme) {
             document.body.dataset.theme = theme;
+            document.documentElement.dataset.theme = theme;
             const dark = theme === "dark";
 
             themeIcon.className = dark ? "bi bi-sun" : "bi bi-moon-stars";
             themeText.textContent = dark ? "Light mode" : "Dark mode";
+            if (mobileThemeIcon) {
+                mobileThemeIcon.className = dark ? "bi bi-sun" : "bi bi-moon-stars";
+            }
 
             localStorage.setItem("sabkamitra-theme", theme);
         }
@@ -848,6 +994,10 @@
         const empty = document.getElementById("emptyState");
 
         let activeFilter = "all";
+        const initialSearch = new URLSearchParams(window.location.search).get("search");
+        if (initialSearch) {
+            search.value = initialSearch;
+        }
 
         function filterTools() {
             const query = search.value.trim().toLowerCase();
@@ -867,6 +1017,9 @@
         }
 
         search.addEventListener("input", filterTools);
+        if (initialSearch) {
+            filterTools();
+        }
 
         filters.forEach(button => {
             button.addEventListener("click", () => {
@@ -914,6 +1067,11 @@
 
             if (!loader) return;
 
+            if (document.documentElement.classList.contains("skip-page-loader")) {
+                loader.remove();
+                return;
+            }
+
             const elapsed = Date.now() - loaderStartTime;
             const remainingTime = Math.max(0, 2000 - elapsed);
 
@@ -926,6 +1084,13 @@
 
             }, remainingTime);
 
+        });
+
+        window.addEventListener("pageshow", function (event) {
+            if (!event.persisted) return;
+
+            const loader = document.getElementById("pageLoader");
+            if (loader) loader.remove();
         });
 
 
@@ -1532,6 +1697,100 @@
             </div>
         </div>
     </div>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+
+            // Mobile search ko existing tool search se connect karo
+            const mobileSearch = document.getElementById("mobileToolSearch");
+            const desktopSearch = document.getElementById("toolSearch");
+
+            if (mobileSearch && desktopSearch) {
+                mobileSearch.addEventListener("input", function () {
+                    desktopSearch.value = mobileSearch.value;
+                    desktopSearch.dispatchEvent(
+                        new Event("input", { bubbles: true })
+                    );
+                });
+            }
+
+            // Drawer theme button existing theme button ko use karega
+            const mobileTheme = document.getElementById("mobileThemeToggle");
+            const mainTheme = document.getElementById("themeToggle");
+
+            if (mobileTheme && mainTheme) {
+                mobileTheme.addEventListener("click", function () {
+                    mainTheme.click();
+                });
+            }
+
+
+            // Active menu link
+            document.querySelectorAll(".sm-drawer-link").forEach(function (link) {
+                link.addEventListener("click", function () {
+                    document.querySelectorAll(".sm-drawer-link")
+                        .forEach(item => item.classList.remove("active"));
+
+                    this.classList.add("active");
+                });
+            });
+
+
+            // GAMES DROPDOWN CLICK
+            const gamesToggle = document.getElementById("gamesSubmenuToggle");
+            const gamesDropdown = document.querySelector(".sm-games-dropdown");
+
+            if (gamesToggle && gamesDropdown) {
+                gamesToggle.addEventListener("click", function (event) {
+                    event.preventDefault();
+                    event.stopPropagation();
+
+                    const isOpen = gamesDropdown.classList.toggle("open");
+
+                    gamesToggle.setAttribute("aria-expanded", String(isOpen));
+                });
+            }
+
+
+            document.querySelectorAll(
+                '.sm-drawer-link[href="reviews.html"], .sm-drawer-link[href="games.html"]'
+            ).forEach(function (link) {
+                link.addEventListener("click", function (event) {
+                    event.preventDefault();
+
+                    const destination = this.href;
+                    const drawer = document.getElementById("mobileMenu");
+
+                    if (!drawer || !drawer.classList.contains("show")) {
+                        window.location.assign(destination);
+                        return;
+                    }
+
+                    drawer.addEventListener("hidden.bs.offcanvas", function () {
+                        window.location.assign(destination);
+                    }, { once: true });
+
+                    bootstrap.Offcanvas.getOrCreateInstance(drawer).hide();
+                });
+            });
+
+        });
+
+        // MOBILE DRAWER NAVBAR FIX
+        const mobileMenu = document.getElementById("mobileMenu");
+
+        if (mobileMenu) {
+
+            mobileMenu.addEventListener("show.bs.offcanvas", function () {
+                document.body.classList.add("sm-drawer-open");
+            });
+
+            mobileMenu.addEventListener("hidden.bs.offcanvas", function () {
+                document.body.classList.remove("sm-drawer-open");
+            });
+
+        }
+    </script>
 
 </body>
 

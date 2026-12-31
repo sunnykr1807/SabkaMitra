@@ -1,0 +1,425 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>School Accounts | SabkaMitra</title>
+
+    <link rel="icon" href="assets/logo.png.png">
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+
+    <link rel="stylesheet" href="accounting.css">
+</head>
+
+<body>
+
+    <!-- HEADER -->
+    <header class="acc-top">
+        <a href="index.html" class="acc-brand">
+            <span class="brand-icon">
+                <i class="bi bi-grid-1x2-fill"></i>
+            </span>
+            Sabka<span>Mitra</span>
+        </a>
+
+        <a href="index.html" class="btn btn-sm btn-outline-secondary">
+            <i class="bi bi-house me-1"></i> Website
+        </a>
+    </header>
+
+    <main class="container py-4">
+
+        <!-- LOGIN SECTION -->
+        <section id="loginPanel" class="login-wrap">
+
+            <div class="login-card">
+
+                <div class="login-mark">
+                    <i class="bi bi-wallet2"></i>
+                </div>
+
+                <p class="eyebrow">PRIVATE WORKSPACE</p>
+
+                <h1>School Accounts</h1>
+
+                <p class="text-secondary">
+                    Sign in with your accounting account.
+                </p>
+
+                <form id="loginForm">
+
+                    <label class="form-label">Email address</label>
+
+                    <input
+                        type="email"
+                        id="email"
+                        class="form-control mb-3"
+                        required
+                    >
+
+                    <label class="form-label">Password</label>
+
+                    <input
+                        type="password"
+                        id="password"
+                        class="form-control mb-3"
+                        required
+                    >
+
+                    <button
+                        type="submit"
+                        id="loginBtn"
+                        class="btn btn-primary w-100"
+                    >
+                        <i class="bi bi-lock me-2"></i>
+                        Sign In
+                    </button>
+
+                    <div
+                        id="loginError"
+                        class="alert alert-danger mt-3 d-none"
+                    ></div>
+
+                </form>
+
+            </div>
+
+        </section>
+
+        <!-- DASHBOARD -->
+        <section id="appPanel" class="d-none">
+
+            <div class="d-flex justify-content-between align-items-center mb-4">
+
+                <div>
+                    <p class="eyebrow mb-1">SCHOOL FINANCE</p>
+                    <h1>Daily Accounts</h1>
+                    <p class="text-secondary">
+                        Manage your daily school accounts.
+                    </p>
+                </div>
+
+                <button id="logoutBtn" class="btn btn-outline-danger">
+                    <i class="bi bi-box-arrow-right"></i>
+                    Logout
+                </button>
+
+            </div>
+
+            <div class="row g-3">
+
+                <div class="col-md-4">
+                    <div class="balance-card">
+                        <h6>Cash in Hand</h6>
+                        <h3 id="cashBalance">₹0.00</h3>
+                    </div>
+                </div>
+
+                <div class="col-md-4">
+                    <div class="balance-card">
+                        <h6>Axis Bank</h6>
+                        <h3 id="axisBalance">₹0.00</h3>
+                    </div>
+                </div>
+
+                <div class="col-md-4">
+                    <div class="balance-card">
+                        <h6>Bipin Sir A/C</h6>
+                        <h3 id="bipinBalance">₹0.00</h3>
+                    </div>
+                </div>
+
+            </div>
+
+
+
+<!-- OPENING BALANCE -->
+<div class="panel-card mt-4">
+
+    <h4 class="mb-2">Opening Balance</h4>
+
+    <p class="text-secondary">
+        Enter your existing balances before starting daily entries.
+    </p>
+
+    <form id="openingBalanceForm">
+
+        <div class="row g-3">
+
+            <div class="col-md-4">
+                <label class="form-label">Opening Cash (₹)</label>
+                <input
+                    type="number"
+                    id="openingCash"
+                    class="form-control"
+                    min="0"
+                    step="0.01"
+                    value="0"
+                    required
+                >
+            </div>
+
+            <div class="col-md-4">
+                <label class="form-label">Axis Bank Opening (₹)</label>
+                <input
+                    type="number"
+                    id="openingAxis"
+                    class="form-control"
+                    min="0"
+                    step="0.01"
+                    value="0"
+                    required
+                >
+            </div>
+
+            <div class="col-md-4">
+                <label class="form-label">Bipin Sir Opening (₹)</label>
+                <input
+                    type="number"
+                    id="openingBipin"
+                    class="form-control"
+                    min="0"
+                    step="0.01"
+                    value="0"
+                    required
+                >
+            </div>
+
+            <div class="col-12">
+                <button
+                    type="submit"
+                    id="saveOpeningBtn"
+                    class="btn btn-success"
+                >
+                    <i class="bi bi-save me-2"></i>
+                    Save Opening Balance
+                </button>
+            </div>
+
+        </div>
+
+    </form>
+
+    <div id="openingMessage" class="mt-3"></div>
+
+</div>
+
+
+         
+<div class="panel-card mt-4">
+
+    <h4 class="mb-3">Daily Entry</h4>
+
+    <form id="dailyEntryForm">
+
+        <div class="row g-3">
+
+            <div class="col-md-4">
+                <label class="form-label">Entry Date</label>
+                <input type="date" id="entryDate" class="form-control" required>
+            </div>
+
+            <div class="col-md-4">
+                <label class="form-label">Cash Received (₹)</label>
+                <input type="number" id="cashReceived" class="form-control" min="0" step="0.01" value="0">
+            </div>
+
+            <div class="col-md-4">
+                <label class="form-label">Axis Bank Received (₹)</label>
+                <input type="number" id="axisReceived" class="form-control" min="0" step="0.01" value="0">
+            </div>
+
+            <div class="col-md-4">
+                <label class="form-label">Bipin Sir A/C Received (₹)</label>
+                <input type="number" id="bipinReceived" class="form-control" min="0" step="0.01" value="0">
+            </div>
+
+            <div class="col-md-4">
+                <label class="form-label">Axis Bank Paid (₹)</label>
+                <input type="number" id="axisPaid" class="form-control" min="0" step="0.01" value="0">
+            </div>
+
+            <div class="col-md-4">
+                <label class="form-label">Bipin Sir A/C Paid (₹)</label>
+                <input type="number" id="bipinPaid" class="form-control" min="0" step="0.01" value="0">
+            </div>
+
+            <div class="col-md-4">
+                <label class="form-label">Driver Payment (₹)</label>
+                <input type="number" id="driverPayment" class="form-control" min="0" step="0.01" value="0">
+            </div>
+
+            <div class="col-md-4">
+                <label class="form-label">Other Cash Expenses (₹)</label>
+                <input type="number" id="otherExpense" class="form-control" min="0" step="0.01" value="0">
+            </div>
+
+            <div class="col-md-4">
+                <label class="form-label">Cash Given to Manager (₹)</label>
+                <input type="number" id="managerCash" class="form-control" min="0" step="0.01" value="0">
+            </div>
+
+            <div class="col-12">
+                <label class="form-label">Remarks</label>
+                <textarea id="notes" class="form-control" rows="2"></textarea>
+            </div>
+
+            <div class="col-12">
+                <button type="submit" id="saveEntryBtn" class="btn btn-primary">
+                    <i class="bi bi-save me-2"></i> Save Daily Entry
+                </button>
+            </div>
+
+        </div>
+
+    </form>
+
+    <div id="entryMessage" class="mt-3"></div>
+
+</div>
+
+<!-- COMPLETE ACCOUNTING ANALYSIS -->
+<div class="panel-card mt-4" id="accountingAnalysis">
+
+    <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-3">
+        <div>
+            <h4 class="mb-1">Financial Analysis</h4>
+            <p class="text-secondary mb-0">Complete school accounts overview</p>
+        </div>
+        <button class="btn btn-outline-primary" id="refreshAnalysis">
+            <i class="bi bi-arrow-clockwise"></i> Refresh
+        </button>
+    </div>
+
+    <!-- REPORT FILTER -->
+    <div class="row g-3 mb-4">
+        <div class="col-md-4">
+            <label class="form-label">Select Month</label>
+            <input type="month" id="reportMonth" class="form-control">
+        </div>
+
+        <div class="col-md-4">
+            <label class="form-label">From Date</label>
+            <input type="date" id="reportFrom" class="form-control">
+        </div>
+
+        <div class="col-md-4">
+            <label class="form-label">To Date</label>
+            <input type="date" id="reportTo" class="form-control">
+        </div>
+    </div>
+
+    <div class="row g-3 mb-4">
+
+        <div class="col-md-3">
+            <div class="balance-card">
+                <h6>Total Income</h6>
+                <h3 id="reportIncome">₹0.00</h3>
+            </div>
+        </div>
+
+        <div class="col-md-3">
+            <div class="balance-card">
+                <h6>Total Expenses</h6>
+                <h3 id="reportExpense">₹0.00</h3>
+            </div>
+        </div>
+
+        <div class="col-md-3">
+            <div class="balance-card">
+                <h6>Manager Cash</h6>
+                <h3 id="reportManager">₹0.00</h3>
+            </div>
+        </div>
+
+        <div class="col-md-3">
+            <div class="balance-card">
+                <h6>Net Movement</h6>
+                <h3 id="reportNet">₹0.00</h3>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- GRAPHS -->
+    <h5 class="mb-3">Income & Expense Analysis</h5>
+
+    <div class="row g-4">
+
+        <div class="col-lg-8">
+            <div class="panel-card h-100">
+                <h6>Daily Income vs Expenses</h6>
+                <canvas id="dailyChart"></canvas>
+            </div>
+        </div>
+
+        <div class="col-lg-4">
+            <div class="panel-card h-100">
+                <h6>Expense Distribution</h6>
+                <canvas id="expenseChart"></canvas>
+            </div>
+        </div>
+
+        <div class="col-12">
+            <div class="panel-card">
+                <h6>Account Balance Trend</h6>
+                <canvas id="balanceChart"></canvas>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- HISTORY -->
+    <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mt-5 mb-3">
+        <h5 class="mb-0">Daily Entry History</h5>
+
+        <button class="btn btn-success btn-sm" id="exportCSV">
+            <i class="bi bi-file-earmark-excel"></i> Export CSV
+        </button>
+    </div>
+
+    <div class="table-responsive">
+        <table class="table table-bordered table-hover align-middle">
+            <thead class="table-light">
+                <tr>
+                    <th>Date</th>
+                    <th>Cash Received</th>
+                    <th>Bank Received</th>
+                    <th>Expenses</th>
+                    <th>Manager Cash</th>
+                    <th>Closing Cash</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+
+            <tbody id="historyTableBody">
+                <tr>
+                    <td colspan="7" class="text-center text-secondary">
+                        Loading records...
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <div id="analysisMessage" class="mt-3"></div>
+
+</div>
+
+
+        </section>
+
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script type="module" src="accounting.js"></script>
+
+</body>
+</html>
